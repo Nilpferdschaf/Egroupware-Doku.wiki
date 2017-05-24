@@ -1,4 +1,4 @@
-<div class="navigation">[< Index](../index.php)[Using eTemplate >](../using_etemplate)</div>
+[< Index](/Index)[Using eTemplate >](using_etemplate)
 
 ## Writing Apps for EGroupware: Getting started
 
