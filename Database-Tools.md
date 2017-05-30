@@ -153,7 +153,7 @@ The most interesting part here is the `egw_db->select()` function. It takes a st
 
 To use the new class, go back to `helloworld_ui`, add the field `$so` and initialize it within the constructor.
 
-###### class.helloworold_ui.inc.php:
+###### class.helloworld_ui.inc.php:
 ```php
 private $so;
 
@@ -167,7 +167,7 @@ function __construct()
 
 You can now completely remove the field `$departments` and replace the line that sets the `$selection_options`.
 
-######  class.helloworold_ui.inc.php:
+######  class.helloworld_ui.inc.php:
 ```php
 $selection_options = array(
 	'dep_id' => $this->so->get_department_names()
@@ -176,7 +176,7 @@ $selection_options = array(
 
 plus the line that outputs into the debug area
 
-######  class.helloworold_ui.inc.php:
+######  class.helloworld_ui.inc.php:
 ```php
 $content ['debug'] = 
 "Hello " . $content ['fname'] . " " . $content ['sname'] . 
