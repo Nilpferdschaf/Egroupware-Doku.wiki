@@ -20,7 +20,7 @@ What we are going to create now is a small form to input a name, position and de
 To start editing a new template, open the eTemplate editor and enter *"helloworld.index"* into the name field. By naming it this way, you tell EGW that you want to create a template called *index* for the app *"helloworld"*. You will see this naming convention a lot in the future. For now, it is important for you to remember to begin all template names with *"$appname."*.  
 Enter some version number and press **Save**. Just ignore the ***Template*** and ***Lang*** fields for now.
 
-Now hover with your mouse in the upper left corner of the big white area below the menu bar. A small pink rectangle should appear beneath the mouse pointer. If you can not find it, try pressing Ctrl-A to make it more visible. Once you have found it, double click to open the widget editor.
+Now hover with your mouse in the upper left corner of the big white area below the menu bar. A small pink rectangle should appear beneath the mouse pointer. If you can not find it, try pressing *Ctrl-A* to make it more visible. Once you have found it, double click to open the widget editor.
 
 ![Accessing the eTemplate Editor](img/07-pink_rectangle.png)
 ![Accessing the eTemplate Editor](img/08-widget_editor.png)
@@ -109,7 +109,7 @@ If you go to EGroupware and open the app, you will see... Hello World!. That's b
 ###### index.php:
 ```php
 <?php
-header('Location: ../index.php?menuaction=helloworld.helloworld_ui.index');</pre>
+header('Location: ../index.php?menuaction=helloworld.helloworld_ui.index');
 ```
 
 This is basically the same you did when setting the callback method for the `exec()` function. It tells EGroupware to create an instance of `helloworld_ui` and call its `index()` function.
