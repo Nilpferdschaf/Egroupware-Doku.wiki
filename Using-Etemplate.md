@@ -1,4 +1,4 @@
-[< Getting Started](Getting-Started) [>](<?php echo $forw_link;?>)
+[<< Getting Started](Getting-Started) [Database Tools >>](Database-Tools)
 
 [Back to Index](Index)
 
@@ -224,12 +224,12 @@ and the final thing running in EGroupware looks like this:
 
 ### Conclusion
 
-As you have probably guessed by now, eTemplate is quite powerfull, but also extensive and complicated. This was only a quick look at some of the more basic features. There is still lots to be learned in the later sections, but for now we will have a look at EGroupware's database tools.
+As you have probably guessed by now, eTemplate is quite powerful, but also extensive and complicated. This was only a quick look at some of the more basic features. There is still lots to be learned in the later sections, but for now we will have a look at EGroupware's database tools.
 
 ### Download
 
 You can download the result of this section [here](../../downloads/02-using_etemplate.zip).
 
-[>](<?php echo $forw_link;?>)
+[Database Tools >>](Database-Tools)
 
 [^ Back to top](#top)

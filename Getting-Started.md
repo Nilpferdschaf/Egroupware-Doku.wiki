@@ -1,4 +1,4 @@
-[< Index](/Index)[Using eTemplate >](using_etemplate)
+[<< Index](Index) [Using eTemplate >>](Using-Etemplate)
 
 ## Writing Apps for EGroupware: Getting started
 
@@ -108,6 +108,6 @@ Next up, we will have a look at using eTemplate, EGroupwares very own templating
 
 You can download the result of this section [here](../../downloads/01-getting_started.zip).
 
-[Using eTemplate >>](../using_etemplate)
+[Using eTemplate >>](Using-Etemplate)
 
 [^ Back to top](#top)
