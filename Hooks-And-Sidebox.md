@@ -389,7 +389,9 @@ static function verify_settings($data)
 
 To access the settings, you can read from `$GLOBALS['egw']->preferences->data[$appname]`. One of the settings is for the user's favourite instrument. If you append the code in `sidebox_menu()`, you can show this setting.
 
-<pre class="code">//Get settings for favourite instrument
+###### class.helloworld_hooks.inc.php
+```php
+//Get settings for favourite instrument
 $fav_instrument = 
 	$GLOBALS['egw']->preferences->data['helloworld']['favourite_instrument'];
 
@@ -399,6 +401,7 @@ $items2[] = array(
 				'link' => false,
 				'icon' => false
 			);
+```
 
 You can now set $favourite_instrument to anything you like, e.g. *"accordion"* and it will show up in the sidebox.
 
