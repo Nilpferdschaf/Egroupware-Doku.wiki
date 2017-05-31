@@ -78,25 +78,25 @@ As previously mentioned, most of the code should be inside the `helloworld/inc/`
 
 class helloworld_ui {
 
-	function index($content = null)
-	{
-		$content = array();
+    function index($content = null)
+    {
+        $content = array();
 
-		$departments = array(
-			'Human Resources',
-			'Marketing',
-			'Tech Support',
-			'Sales',
-			'Management'
-		);
+        $departments = array(
+            'Human Resources',
+            'Marketing',
+            'Tech Support',
+            'Sales',
+            'Management'
+        );
 
-		$selection_options = array(
-			'dep_id' => $departments
-		);
+        $selection_options = array(
+            'dep_id' => $departments
+        );
 
-		$tmpl = new etemplate_new ('helloworld.index');
-		$tmpl->exec ('helloworld.helloworld_ui.index', $content, $selection_options);
-	}
+        $tmpl = new etemplate_new ('helloworld.index');
+        $tmpl->exec ('helloworld.helloworld_ui.index', $content, $selection_options);
+    }
 }
 ```
 
@@ -119,7 +119,7 @@ Finally, add the following variable definition to `class.helloworld_ui.inc.php`:
 ###### class.helloworld_ui.inc.php:
 ```php
 public $public_functions = array(
-	'index' => true
+    'index' => true
 );
 ```
 
@@ -135,32 +135,32 @@ You will now use this text area to output some debug information. When `index.ph
 ```php
 function index($content = null) 
 {
-	$departments = array(
-		'Human Resources',
-		'Marketing',
-		'Tech Support',
-		'Sales',
-		'Management'
-	);
+    $departments = array(
+        'Human Resources',
+        'Marketing',
+        'Tech Support',
+        'Sales',
+        'Management'
+    );
 
-	if (is_array ($content))
-	{
-		$content ['debug'] =
-			"Hello " . $content ['fname'] . " " . $content ['sname'] .
-			". You are working as " . $content['position'] .
-			" in " . $departments[$content['dep_id']] . ".\n";
-	}
-	else
-	{
-		$content = array();
-	}
+    if (is_array ($content))
+    {
+        $content ['debug'] =
+            "Hello " . $content ['fname'] . " " . $content ['sname'] .
+            ". You are working as " . $content['position'] .
+            " in " . $departments[$content['dep_id']] . ".\n";
+    }
+    else
+    {
+        $content = array();
+    }
 
-	$selection_options = array(
-		'dep_id' => $departments
-	);
+    $selection_options = array(
+        'dep_id' => $departments
+    );
 
-	$tmpl = new etemplate_new ('helloworld.index');
-	$tmpl->exec ('helloworld.helloworld_ui.index', $content, $selection_options);
+    $tmpl = new etemplate_new ('helloworld.index');
+    $tmpl->exec ('helloworld.helloworld_ui.index', $content, $selection_options);
 }
 ```
 
@@ -176,45 +176,45 @@ Defining the `$departments` array inside the `index()` function is bad style. Th
 
 class helloworld_ui
 {
-	public $public_functions = array(
-			'index' => true
-	);
-	private $departments;
+    public $public_functions = array(
+            'index' => true
+    );
+    private $departments;
 
-	function __construct()
-	{
-		$this->departments = array(
-				'Human Resources',
-				'Marketing',
-				'Tech Support',
-				'Sales',
-				'Management'
-		);
+    function __construct()
+    {
+        $this->departments = array(
+                'Human Resources',
+                'Marketing',
+                'Tech Support',
+                'Sales',
+                'Management'
+        );
 
-		$GLOBALS ['egw_info'] ['flags'] ['app_header'] = 'Enter your position.';
-	}
+        $GLOBALS ['egw_info'] ['flags'] ['app_header'] = 'Enter your position.';
+    }
 
-	function index($content = null)
-	{
-		if (is_array ($content))
-		{
-			$content ['debug'] =
-				"Hello " . $content ['fname'] . " " . $content ['sname'] .
-				". You are working as " . $content ['position'] .
-				" in " . $this->departments [$content ['dep_id']] . ".\n";
-		}
-		else
-		{
-			$content = array();
-		}
+    function index($content = null)
+    {
+        if (is_array ($content))
+        {
+            $content ['debug'] =
+                "Hello " . $content ['fname'] . " " . $content ['sname'] .
+                ". You are working as " . $content ['position'] .
+                " in " . $this->departments [$content ['dep_id']] . ".\n";
+        }
+        else
+        {
+            $content = array();
+        }
 
-		$selection_options = array(
-				'dep_id' => $this->departments
-		);
+        $selection_options = array(
+                'dep_id' => $this->departments
+        );
 
-		$tmpl = new etemplate_new ('helloworld.index');
-		$tmpl->exec ('helloworld.helloworld_ui.index', $content, $selection_options);
-	}
+        $tmpl = new etemplate_new ('helloworld.index');
+        $tmpl->exec ('helloworld.helloworld_ui.index', $content, $selection_options);
+    }
 }
 ```
 

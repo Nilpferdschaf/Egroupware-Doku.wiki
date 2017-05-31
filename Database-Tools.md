@@ -83,9 +83,9 @@ To fill the table up, enter the following command:
 
 ###### command line:
 ```shell
-mysql> 	insert into departments(dep_id, dep_name) values \
-		(0, "Human Resources"), (1, "Marketing"), \
-		(2, "Tech Support"), (3, "Sales"), (4, "Management");
+mysql>     insert into departments(dep_id, dep_name) values \
+        (0, "Human Resources"), (1, "Marketing"), \
+        (2, "Tech Support"), (3, "Sales"), (4, "Management");
 Query OK, 5 rows affected (0.15 sec)
 Records: 5  Duplicates: 0  Warnings: 0
 ```
@@ -120,9 +120,9 @@ Now that you have a table with content it is time to use it inside the applicati
 
 class helloworld_so {
 
-	private $db;
+    private $db;
 
-	var $dep_names;
+    var $dep_names;
 }
 ```
 
@@ -132,20 +132,20 @@ The class also needs two functions. The first one is the constructor, which clon
 ```php
 function __construct()
 {
-	$this->db = clone ($GLOBALS ['egw']->db);
-	$this->db->set_app ('helloworld');
-	$dep_select = $this->db->select ("departments", array("dep_id", "dep_name"));
+    $this->db = clone ($GLOBALS ['egw']->db);
+    $this->db->set_app ('helloworld');
+    $dep_select = $this->db->select ("departments", array("dep_id", "dep_name"));
 
-	$this->dep_names = array();
-	foreach ($dep_select as $record)
-	{
-		$this->departments [$record ['dep_id']] = $record ['dep_name'];
-	}
+    $this->dep_names = array();
+    foreach ($dep_select as $record)
+    {
+        $this->departments [$record ['dep_id']] = $record ['dep_name'];
+    }
 }
 
 function get_department_names()
 {
-	return $this->departments;
+    return $this->departments;
 }
 ```
 
@@ -159,9 +159,9 @@ private $so;
 
 function __construct()
 {
-	$this->so = new helloworld_so();
+    $this->so = new helloworld_so();
 
-	$GLOBALS ['egw_info'] ['flags'] ['app_header'] = 'Enter your position.';
+    $GLOBALS ['egw_info'] ['flags'] ['app_header'] = 'Enter your position.';
 }
 ```
 
@@ -170,7 +170,7 @@ You can now completely remove the field `$departments` and replace the line that
 ######  class.helloworld_ui.inc.php:
 ```php
 $selection_options = array(
-	'dep_id' => $this->so->get_department_names()
+    'dep_id' => $this->so->get_department_names()
 );
 ```
 
@@ -220,31 +220,31 @@ The file currently contains the following function:
 ```php
 function helloworld_upgrade0_001()
 {
-	$GLOBALS['egw_setup']->oProc->CreateTable('employees',array(
-		'fd' => array(
-			'emp_id' => array(
-				'type' => 'int','precision' => '4','nullable' => False
-			),
-			'fname' => array(
-				'type' => 'varchar','precision' => '255','nullable' => False
-			),
-			'sname' => array(
-				'type' => 'varchar','precision' => '255','nullable' => False
-			),
-			'position' => array(
-				'type' => 'varchar','precision' => '255','nullable' => False
-			),
-			'dep_id' => array(
-				'type' => 'int','precision' => '4','nullable' => False
-			)
-		),
-		'pk' => array('emp_id'),
-		'fk' => array(),
-		'ix' => array(),
-		'uc' => array('emp_id')
-	));
+    $GLOBALS['egw_setup']->oProc->CreateTable('employees',array(
+        'fd' => array(
+            'emp_id' => array(
+                'type' => 'int','precision' => '4','nullable' => False
+            ),
+            'fname' => array(
+                'type' => 'varchar','precision' => '255','nullable' => False
+            ),
+            'sname' => array(
+                'type' => 'varchar','precision' => '255','nullable' => False
+            ),
+            'position' => array(
+                'type' => 'varchar','precision' => '255','nullable' => False
+            ),
+            'dep_id' => array(
+                'type' => 'int','precision' => '4','nullable' => False
+            )
+        ),
+        'pk' => array('emp_id'),
+        'fk' => array(),
+        'ix' => array(),
+        'uc' => array('emp_id')
+    ));
 
-	return $GLOBALS['setup_info']['helloworld']['currentver'] = '0.002';
+    return $GLOBALS['setup_info']['helloworld']['currentver'] = '0.002';
 }
 ```
 
@@ -256,7 +256,7 @@ Luckily writing an upgrade function is really simple if the table layout has not
 ```php
 function $appname_upgrade$a()
 {
-	return $GLOBALS['setupinfo'][$appname]['currentver'] = $b;
+    return $GLOBALS['setupinfo'][$appname]['currentver'] = $b;
 }
 ```
 
@@ -268,18 +268,18 @@ Open up `inc/class.helloworld_so.inc.php`. You will now write a function that in
 ```php
 function insert_employee($fname, $sname, $position, $dep_id)
 {
-	$this->db->insert ('employees', array(
-			'fname' => $fname,
-			'sname' => $sname,
-			'position' => $position,
-			'dep_id' => $dep_id,
-			'emp_id' => $this->increment_emp_id()
-	));
+    $this->db->insert ('employees', array(
+            'fname' => $fname,
+            'sname' => $sname,
+            'position' => $position,
+            'dep_id' => $dep_id,
+            'emp_id' => $this->increment_emp_id()
+    ));
 }
 
 function increment_emp_id() {
-	$max = $this->db->select("employees", "max(emp_id) as max")->fields['max'];
-	return 1+$max;
+    $max = $this->db->select("employees", "max(emp_id) as max")->fields['max'];
+    return 1+$max;
 }
 ```
 
@@ -305,31 +305,31 @@ You need to use the new `insert()` function in `helloworld_ui`. Update the `inde
 ```php
 function index($content = null)
 {
-	$departments = $this->so->get_department_names ();
-	if (is_array ($content))
-	{
-		$this->so->insert_employee (
-			$content ['fname'], 
-			$content ['sname'], 
-			$content ['position'], 
-			$content ['dep_id']
-		);
-		$content ['debug'] = 
-			"Hello " . $content ['fname'] . " " . $content ['sname'] . 
-			". You are working as " . $content ['position'] . " in " . 
-			 $departments[$content ['dep_id']] . ".\n";
-	}
-	else
-	{
-		$content = array();
-	}
+    $departments = $this->so->get_department_names ();
+    if (is_array ($content))
+    {
+        $this->so->insert_employee (
+            $content ['fname'], 
+            $content ['sname'], 
+            $content ['position'], 
+            $content ['dep_id']
+        );
+        $content ['debug'] = 
+            "Hello " . $content ['fname'] . " " . $content ['sname'] . 
+            ". You are working as " . $content ['position'] . " in " . 
+             $departments[$content ['dep_id']] . ".\n";
+    }
+    else
+    {
+        $content = array();
+    }
 
-	$selection_options = array(
-			'dep_id' => $departments
-	);
+    $selection_options = array(
+            'dep_id' => $departments
+    );
 
-	$tmpl = new etemplate_new ('helloworld.index');
-	$tmpl->exec ('helloworld.helloworld_ui.index', $content, $selection_options);
+    $tmpl = new etemplate_new ('helloworld.index');
+    $tmpl->exec ('helloworld.helloworld_ui.index', $content, $selection_options);
 }
 ```
 
@@ -338,9 +338,9 @@ Only the red lines have changed. This will write every newly entered employee in
 ###### command line:
 ```shell
 mysql> select emp_id, sname, fname, position, dep_name 
-	   from departments, employees
-	   where employees.dep_id = departments.dep_id
-	   order by emp_id;
+       from departments, employees
+       where employees.dep_id = departments.dep_id
+       order by emp_id;
 +--------+---------+---------+-------------------+-------------------+
 | emp_id | sname   | fname   | position          | dep_name          |
 +--------+---------+---------+-------------------+-------------------+
@@ -359,43 +359,43 @@ If you want to show the results of this query in your app, you will need a sligh
 ```php
 function get_employees()
 {
-	$sel_result = $this->db->select (
-		//tables
-		'departments, employees',
-		//columns
-		array(
-			'emp_id',
-			'fname',
-			'sname',
-			'position',
-			'departments.dep_id as dep_id',
-			'dep_name',
-		),
-		//WHERE (only for comparing columns to constants.)
-		null,
-		//line number (for debugging)
-		__LINE__,
-		//file name (for debugging)
-		__FILE__,
-		//OFFSET
-		false,
-		//Additional suffix to append to the query
-		'ORDER BY sname DESC',
-		//The name of you app (false means use current app)
-		false,
-		//LIMIT (0 for no limit)
-		0,
-		//JOIN (for comparing columns to columns.)
-		"where employees.dep_id = departments.dep_id"
-	);
+    $sel_result = $this->db->select (
+        //tables
+        'departments, employees',
+        //columns
+        array(
+            'emp_id',
+            'fname',
+            'sname',
+            'position',
+            'departments.dep_id as dep_id',
+            'dep_name',
+        ),
+        //WHERE (only for comparing columns to constants.)
+        null,
+        //line number (for debugging)
+        __LINE__,
+        //file name (for debugging)
+        __FILE__,
+        //OFFSET
+        false,
+        //Additional suffix to append to the query
+        'ORDER BY sname DESC',
+        //The name of you app (false means use current app)
+        false,
+        //LIMIT (0 for no limit)
+        0,
+        //JOIN (for comparing columns to columns.)
+        "where employees.dep_id = departments.dep_id"
+    );
 
-	$employees = array();
-	foreach ($sel_result as $record)
-	{
-		$employees [] = $record;
-	}
+    $employees = array();
+    foreach ($sel_result as $record)
+    {
+        $employees [] = $record;
+    }
 
-	return $employees;
+    return $employees;
 }
 ```
 
@@ -420,26 +420,26 @@ Add the code above to `helloworld_so`. Afterwards, you want to create a new file
 
 class helloworld_bo {
 
-	private $so;
+    private $so;
 
-	function __construct() {
-		$this->so = new helloworld_so();
-	}
+    function __construct() {
+        $this->so = new helloworld_so();
+    }
 
-	function get_formatted_employee_list() {
-		$formatted_string = "\n\n";
+    function get_formatted_employee_list() {
+        $formatted_string = "\n\n";
 
-		$employees = $this->so->get_employees();
-		foreach($employees as $employee) {
-			$formatted_string.= $this->emp_to_string($employee);
-		}
-		return $formatted_string;
-	}
+        $employees = $this->so->get_employees();
+        foreach($employees as $employee) {
+            $formatted_string.= $this->emp_to_string($employee);
+        }
+        return $formatted_string;
+    }
 
-	function emp_to_string($employee) {
-		return $employee ['sname'] . ", " . $employee ['fname'] . " works as " . 
-		$employee ['position'] . " in " . $employee ['dep_name'] . ".\n";
-	}
+    function emp_to_string($employee) {
+        return $employee ['sname'] . ", " . $employee ['fname'] . " works as " . 
+        $employee ['position'] . " in " . $employee ['dep_name'] . ".\n";
+    }
 }
 ```
 
@@ -448,11 +448,11 @@ You should add two additional functions, `get_department_names()` and `insert_em
 ###### class.helloworld_bo.inc.php:
 ```php
 function get_department_names() {
-	return $this->so->get_department_names();
+    return $this->so->get_department_names();
 }
 
 function insert_employee($fname, $sname, $position, $dep_id) {
-	return $this->so->insert_employee($fname, $sname, $position, $dep_id);
+    return $this->so->insert_employee($fname, $sname, $position, $dep_id);
 }
 ```
 
@@ -464,47 +464,47 @@ Having done this, all references to the storage object can now be removed from `
 
 class helloworld_ui
 {
-	public $public_functions = array(
-			'index' => true,
-	);
-	private $bo;
+    public $public_functions = array(
+            'index' => true,
+    );
+    private $bo;
 
-	function __construct()
-	{
-		$this->bo = new helloworld_bo ();
+    function __construct()
+    {
+        $this->bo = new helloworld_bo ();
 
-		$GLOBALS ['egw_info'] ['flags'] ['app_header'] = 'Enter your position.';
-	}
+        $GLOBALS ['egw_info'] ['flags'] ['app_header'] = 'Enter your position.';
+    }
 
-	function index($content = null)
-	{
-		$departments = $this->bo->get_department_names ();
-		if (is_array ($content))
-		{
-			$this->bo->insert_employee (
-				$content ['fname'], 
-				$content ['sname'], 
-				$content ['position'], 
-				$content ['dep_id']
-			);
-			$content ['debug'] = 
-				"Hello " . $content ['fname'] . " " . $content ['sname'] . ". 
-				You are working as " . $content ['position'] . " in " . 
-				$departments [$content ['dep_id']] . ".\n";
-			$content ['debug'] .= $this->bo->get_formatted_employee_list();
-		}
-		else
-		{
-			$content = array();
-		}
+    function index($content = null)
+    {
+        $departments = $this->bo->get_department_names ();
+        if (is_array ($content))
+        {
+            $this->bo->insert_employee (
+                $content ['fname'], 
+                $content ['sname'], 
+                $content ['position'], 
+                $content ['dep_id']
+            );
+            $content ['debug'] = 
+                "Hello " . $content ['fname'] . " " . $content ['sname'] . ". 
+                You are working as " . $content ['position'] . " in " . 
+                $departments [$content ['dep_id']] . ".\n";
+            $content ['debug'] .= $this->bo->get_formatted_employee_list();
+        }
+        else
+        {
+            $content = array();
+        }
 
-		$selection_options = array(
-				'dep_id' => $departments
-		);
+        $selection_options = array(
+                'dep_id' => $departments
+        );
 
-		$tmpl = new etemplate_new ('helloworld.index');
-		$tmpl->exec ('helloworld.helloworld_ui.index', $content, $selection_options);
-	}
+        $tmpl = new etemplate_new ('helloworld.index');
+        $tmpl->exec ('helloworld.helloworld_ui.index', $content, $selection_options);
+    }
 }
 ```
 
@@ -537,39 +537,39 @@ Copy the `delete()` and `update()` functions below into `helloworld_so`
 ```php
 function delete_employee($fname_select, $sname_select)
 {
-	return $this->db->delete (
-		//table
-		'employees',
-		//WHERE (comparing columns to constants)
-		array(
-			'fname' => $fname_select,
-			'sname' => $sname_select
-		)
-	);
+    return $this->db->delete (
+        //table
+        'employees',
+        //WHERE (comparing columns to constants)
+        array(
+            'fname' => $fname_select,
+            'sname' => $sname_select
+        )
+    );
 }
 
 function update_employee(
-		$fname_select, $sname_select, 
-		$fname_change, $sname_change, 
-		$position_change, $dep_id_change
-	)
+        $fname_select, $sname_select, 
+        $fname_change, $sname_change, 
+        $position_change, $dep_id_change
+    )
 {
-	return $this->db->update (
-		//table
-		'employees',
-		//updated values
-		array(
-			'fname' => $fname_change,
-			'sname' => $sname_change,
-			'position' => $position_change,
-			'dep_id' => $dep_id_change
-		),
-		//WHERE (comparing columns to constants)
-		array(
-			'fname' => $fname_select,
-			'sname' => $sname_select
-		)
-	);
+    return $this->db->update (
+        //table
+        'employees',
+        //updated values
+        array(
+            'fname' => $fname_change,
+            'sname' => $sname_change,
+            'position' => $position_change,
+            'dep_id' => $dep_id_change
+        ),
+        //WHERE (comparing columns to constants)
+        array(
+            'fname' => $fname_select,
+            'sname' => $sname_select
+        )
+    );
 }
 ```
 
@@ -585,20 +585,20 @@ You still should not access the storage object directly from the ui object. Add 
 ```php
 function delete_employee($fname_select, $sname_select)
 {
-	return $this->so->delete_employee($fname_select, $sname_select);
+    return $this->so->delete_employee($fname_select, $sname_select);
 }
 
 function update_employee(
-		$fname_select, $sname_select, 
-		$fname_change, $sname_change, 
-		$position_change, $dep_id_change
-	)
+        $fname_select, $sname_select, 
+        $fname_change, $sname_change, 
+        $position_change, $dep_id_change
+    )
 {
-	return $this->so->update_employee(
-		$fname_select, $sname_select, 
-		$fname_change, $sname_change, 
-		$position_change, $dep_id_change
-	);
+    return $this->so->update_employee(
+        $fname_select, $sname_select, 
+        $fname_change, $sname_change, 
+        $position_change, $dep_id_change
+    );
 }
 ```
 
@@ -608,71 +608,71 @@ Finally, it is time to update the `index()` function again.
 ```php
 function index($content = null)
 {
-	$departments = $this->bo->get_department_names ();
-	if (is_array ($content))
-	{
-		$select = $content ['select'];
-		$change = $content ['change'];
-		
-		$content ['debug'] = '';
-		if ($content ['submit'] == 'pressed')
-		{
-			$this->bo->insert_employee (
-				$content ['fname'], 
-				$content ['sname'], 
-				$content ['position'], 
-				$content ['dep_id']
-			);
-			$content ['debug'] .= 
-				"Hello " . $content ['fname'] . " " . $content ['sname'] . 
-				". You are working as " . $content ['position'] . " in " . 
-				$departments [$content ['dep_id']] . ".\n\n";
-		}
-		if ($content ['delete'] == 'pressed')
-		{
-			if ($this->bo->delete_employee (
-				$select ['fname'], 
-				$select ['sname']
-			))
-			{
-				$content ['debug'] .= 
-					$select ['fname'] . " " . 
-					$select ['sname'] . 
-					" was removed.\n\n";
-			}
-		}
-		if ($content ['modify'] == 'pressed')
-		{
-			if ($this->bo->update_employee (
-				$select ['fname'], 
-				$select ['sname'], 
-				$change ['fname'], 
-				$change ['sname'], 
-				$change ['position'], 
-				$change ['dep_id']
-			))
-			{
-				$content ['debug'] .= 
-					$select ['fname'] . " " . 
-					$select ['sname'] . 
-					" was changed.\n\n";
-			}
-		}
-		$content ['debug'] .= $this->bo->get_formatted_employee_list ();
-	}
-	else
-	{
-		$content = array();
-		$content ['debug'] = $this->bo->get_formatted_employee_list ();
-	}
+    $departments = $this->bo->get_department_names ();
+    if (is_array ($content))
+    {
+        $select = $content ['select'];
+        $change = $content ['change'];
+        
+        $content ['debug'] = '';
+        if ($content ['submit'] == 'pressed')
+        {
+            $this->bo->insert_employee (
+                $content ['fname'], 
+                $content ['sname'], 
+                $content ['position'], 
+                $content ['dep_id']
+            );
+            $content ['debug'] .= 
+                "Hello " . $content ['fname'] . " " . $content ['sname'] . 
+                ". You are working as " . $content ['position'] . " in " . 
+                $departments [$content ['dep_id']] . ".\n\n";
+        }
+        if ($content ['delete'] == 'pressed')
+        {
+            if ($this->bo->delete_employee (
+                $select ['fname'], 
+                $select ['sname']
+            ))
+            {
+                $content ['debug'] .= 
+                    $select ['fname'] . " " . 
+                    $select ['sname'] . 
+                    " was removed.\n\n";
+            }
+        }
+        if ($content ['modify'] == 'pressed')
+        {
+            if ($this->bo->update_employee (
+                $select ['fname'], 
+                $select ['sname'], 
+                $change ['fname'], 
+                $change ['sname'], 
+                $change ['position'], 
+                $change ['dep_id']
+            ))
+            {
+                $content ['debug'] .= 
+                    $select ['fname'] . " " . 
+                    $select ['sname'] . 
+                    " was changed.\n\n";
+            }
+        }
+        $content ['debug'] .= $this->bo->get_formatted_employee_list ();
+    }
+    else
+    {
+        $content = array();
+        $content ['debug'] = $this->bo->get_formatted_employee_list ();
+    }
 
-	$selection_options = array(
-			'dep_id' => $departments,
-			'change' => array('dep_id' => $departments)
-	);
+    $selection_options = array(
+            'dep_id' => $departments,
+            'change' => array('dep_id' => $departments)
+    );
 
-	$tmpl = new etemplate_new ('helloworld.index');
-	$tmpl->exec ('helloworld.helloworld_ui.index', $content, $selection_options);
+    $tmpl = new etemplate_new ('helloworld.index');
+    $tmpl->exec ('helloworld.helloworld_ui.index', $content, $selection_options);
 }
 ```
 

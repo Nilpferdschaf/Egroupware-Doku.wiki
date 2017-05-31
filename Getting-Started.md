@@ -40,12 +40,12 @@ You will now fill `index.php` with the Hello World code. As there is so little t
 ###### index.php:
 ```html
 <html>
-	<head>
-		<title>Hello World</title>
-	</head>
-	<body>
-		<h1>Hello World!</h1>
-	</body>
+    <head>
+        <title>Hello World</title>
+    </head>
+    <body>
+        <h1>Hello World!</h1>
+    </body>
 </html>
 ```
 
@@ -55,32 +55,32 @@ Now head over to your EGroupware installation at [http://$your_domain/egroupware
 ```php
 <?php
 $setup_info ['helloworld'] = array(
-	'name'              => 'helloworld',
-	'title'             => 'Hello World',
-	'version'           => '0.001',
-	'description'       => 'Hello World in EGroupware',
-	'author'            => 'Your name',
-	'maintainer'        => 'Your organisations name',
-	'maintainer_email'  => 'Your organisations email',
-	'app_order'         => 100,
-	'enable'            => 1,
-	'autoinstall'       => true,
-	'license'           => 'Your License'
+    'name'              => 'helloworld',
+    'title'             => 'Hello World',
+    'version'           => '0.001',
+    'description'       => 'Hello World in EGroupware',
+    'author'            => 'Your name',
+    'maintainer'        => 'Your organisations name',
+    'maintainer_email'  => 'Your organisations email',
+    'app_order'         => 100,
+    'enable'            => 1,
+    'autoinstall'       => true,
+    'license'           => 'Your License'
 );
 
 $setup_info ['helloworld'] ['depends'] = array(
-	array(
-		'appname'       => 'phpgwapi',
-		'versions'      => array(
-			'14.1'
-		)
-	),
-	array(
-		'appname'       => 'etemplate',
-		'versions'      => Array(
-			'14.1'
-		)
-	)
+    array(
+        'appname'       => 'phpgwapi',
+        'versions'      => array(
+            '14.1'
+        )
+    ),
+    array(
+        'appname'       => 'etemplate',
+        'versions'      => Array(
+            '14.1'
+        )
+    )
 );
 ```
 

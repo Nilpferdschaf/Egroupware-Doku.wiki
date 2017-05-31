@@ -13,7 +13,7 @@ To register the sidebox hook, add the following line to the `setup.inc.php` of y
 ###### setup.inc.php:
 ```php
 $setup_info ['helloworld'] ['hooks'] = array(
-	'sidebox_menu' => 'helloworld.helloworld_ui.sidebox_menu'
+    'sidebox_menu' => 'helloworld.helloworld_ui.sidebox_menu'
 );
 ```
 
@@ -32,47 +32,47 @@ Now you need to add the function `sidebox_menu()` to `class.helloworld_ui.inc.ph
 ```php
 function sidebox_menu()
 {
-	$appname = 'helloworld';
-	$title = "Links";
-	$items = array(
-		'Input name and position' => egw::link ('/index.php', array(
-			'menuaction' => 'helloworld.helloworld_ui.index'
-		)),
-		'Database controls' => egw::link ('/index.php', array(
-			'menuaction' => 'helloworld.helloworld_ui.db_controls'
-		))
-	);
-	display_sidebox ($appname, $title, $items);
-	$title2 = "HTML";
-	$items2 = array(
-		array(
-			'text' => '<br>Not a link',
-			'nolang' => true,
-			'link' => false,
-			'icon' => false
-		),
-		array(
-			'text' =>
-			'<br><br><label>
-				<input type="checkbox">HTML object
-			</label>',
-			'nolang' => true,
-			'link' => false,
-			'icon' => false
-		),
-		array(
-			'text' => 
-			'<br><br><table>' . 
-				'<tr><th>More</th><th>HTML</th></tr>' . 
-				'<tr><td>1</td><td>2</td></tr>' . 
-				'<tr><td>3</td><td>4</td></tr>' . 
-			'</table>',
-			'nolang' => true,
-			'link' => false,
-			'icon' => false
-		)
-	);
-	display_sidebox ($appname, $title2, $items2);
+    $appname = 'helloworld';
+    $title = "Links";
+    $items = array(
+        'Input name and position' => egw::link ('/index.php', array(
+            'menuaction' => 'helloworld.helloworld_ui.index'
+        )),
+        'Database controls' => egw::link ('/index.php', array(
+            'menuaction' => 'helloworld.helloworld_ui.db_controls'
+        ))
+    );
+    display_sidebox ($appname, $title, $items);
+    $title2 = "HTML";
+    $items2 = array(
+        array(
+            'text' => '<br>Not a link',
+            'nolang' => true,
+            'link' => false,
+            'icon' => false
+        ),
+        array(
+            'text' =>
+            '<br><br><label>
+                <input type="checkbox">HTML object
+            </label>',
+            'nolang' => true,
+            'link' => false,
+            'icon' => false
+        ),
+        array(
+            'text' => 
+            '<br><br><table>' . 
+                '<tr><th>More</th><th>HTML</th></tr>' . 
+                '<tr><td>1</td><td>2</td></tr>' . 
+                '<tr><td>3</td><td>4</td></tr>' . 
+            '</table>',
+            'nolang' => true,
+            'link' => false,
+            'icon' => false
+        )
+    );
+    display_sidebox ($appname, $title2, $items2);
 }
 ```
 
@@ -87,14 +87,14 @@ As you can see, the second link points EGW to a function `db_controls()` inside 
 ###### class.helloworld_ui.inc.php
 ```php
 public $public_functions = array(
-		'index' => true,
-		'db_controls' => true
+        'index' => true,
+        'db_controls' => true
 );
 
 function db_controls()
 {
-	$tmpl = new etemplate_new ('helloworld.db_controls');
-	$tmpl->exec('helloworld.helloworld_ui.db_controls', array());
+    $tmpl = new etemplate_new ('helloworld.db_controls');
+    $tmpl->exec('helloworld.helloworld_ui.db_controls', array());
 }
 ```
 
@@ -109,83 +109,83 @@ Move the code that manipulates the database from `index()` to `db_controls()`.
 ```php
 function index($content = null)
 {
-	$departments = $this->bo->get_department_names ();
-	if (is_array ($content))
-	{
-		$content ['debug'] = '';
-		$this->bo->insert_employee 
-		(
-			$content ['fname'], 
-			$content ['sname'], 
-			$content ['position'], 
-			$content ['dep_id']
-		);
+    $departments = $this->bo->get_department_names ();
+    if (is_array ($content))
+    {
+        $content ['debug'] = '';
+        $this->bo->insert_employee 
+        (
+            $content ['fname'], 
+            $content ['sname'], 
+            $content ['position'], 
+            $content ['dep_id']
+        );
 
-		$content ['debug'] .= 
-			"\nHello " . $content ['fname'] . " " . $content ['sname'] . 
-			". You are working as " . $content ['position'] . 
-			" in " . $departments [$content ['dep_id']] . ".";
-	}
-	else
-	{
-		$content = array();
-	}
+        $content ['debug'] .= 
+            "\nHello " . $content ['fname'] . " " . $content ['sname'] . 
+            ". You are working as " . $content ['position'] . 
+            " in " . $departments [$content ['dep_id']] . ".";
+    }
+    else
+    {
+        $content = array();
+    }
 
-	$selection_options = array(
-			'dep_id' => $departments
-	);
+    $selection_options = array(
+            'dep_id' => $departments
+    );
 
-	$tmpl = new etemplate_new ('helloworld.index');
-	$tmpl->exec ('helloworld.helloworld_ui.index', $content, $selection_options);
+    $tmpl = new etemplate_new ('helloworld.index');
+    $tmpl->exec ('helloworld.helloworld_ui.index', $content, $selection_options);
 }
 
 function db_controls($content = null)
 {
-	$departments = $this->bo->get_department_names ();
-	if (is_array ($content))
-	{
-		$select = $content ['select'];
-		$change = $content ['change'];
-		if ($content ['delete'] == 'pressed')
-		{
-			if ($this->bo->delete_employee ($select ['fname'], $select ['sname']))
-			{
-				$content ['debug'] .= 
-					$select ['fname'] . " " . $select ['sname'] . " was removed.";
-			}
-		}
-		if ($content ['modify'] == 'pressed')
-		{
-			if ($this->bo->update_employee 
-				(
-					$select ['fname'], 
-					$select ['sname'], 
-					$change ['fname'], 
-					$change ['sname'], 
-					$change ['position'], 
-					$change ['dep_id']
-				))
-			{
-				$content ['debug'] .= 
-					$select ['fname'] . " " . $select ['sname'] . " was changed.";
-			}
-		}
-		$content ['debug'] .= $this->bo->get_formatted_employee_list ();
-	}
-	else
-	{
-		$content = array();
-		$content ['debug'] = $this->bo->get_formatted_employee_list ();
-	}
+    $departments = $this->bo->get_department_names ();
+    if (is_array ($content))
+    {
+        $select = $content ['select'];
+        $change = $content ['change'];
+        if ($content ['delete'] == 'pressed')
+        {
+            if ($this->bo->delete_employee ($select ['fname'], $select ['sname']))
+            {
+                $content ['debug'] .= 
+                    $select ['fname'] . " " . $select ['sname'] . " was removed.";
+            }
+        }
+        if ($content ['modify'] == 'pressed')
+        {
+            if ($this->bo->update_employee 
+                (
+                    $select ['fname'], 
+                    $select ['sname'], 
+                    $change ['fname'], 
+                    $change ['sname'], 
+                    $change ['position'], 
+                    $change ['dep_id']
+                ))
+            {
+                $content ['debug'] .= 
+                    $select ['fname'] . " " . $select ['sname'] . " was changed.";
+            }
+        }
+        $content ['debug'] .= $this->bo->get_formatted_employee_list ();
+    }
+    else
+    {
+        $content = array();
+        $content ['debug'] = $this->bo->get_formatted_employee_list ();
+    }
 
-	$selection_options = array(
-			'change' => array(
-					'dep_id' => $departments
-			)
-	);
+    $selection_options = array(
+            'change' => array(
+                    'dep_id' => $departments
+            )
+    );
 
-	$tmpl = new etemplate_new ('helloworld.db_controls');
-	$tmpl->exec ('helloworld.helloworld_ui.db_controls', $content, $selection_options);
+    $tmpl = new etemplate_new ('helloworld.db_controls');
+    $tmpl->exec ('helloworld.helloworld_ui.db_controls', $content, $selection_options);
 }
 ```
 
@@ -199,50 +199,50 @@ The database controls should probably not be visible to regular users. If you wa
 ```php
 function sidebox_menu()
 {
-	$appname = 'helloworld';
-	$title = "Links";
-	$items = array();
-	$items ['Input name and position'] = egw::link ('/index.php', array(
-			'menuaction' => 'helloworld.helloworld_ui.index'
-	));
-	if ($GLOBALS ['egw_info'] ['user'] ['apps'] ['admin'])
-	{
-		$items ['Database controls'] = egw::link ('/index.php', array(
-				'menuaction' => 'helloworld.helloworld_ui.db_controls'
-		));
-	}
+    $appname = 'helloworld';
+    $title = "Links";
+    $items = array();
+    $items ['Input name and position'] = egw::link ('/index.php', array(
+            'menuaction' => 'helloworld.helloworld_ui.index'
+    ));
+    if ($GLOBALS ['egw_info'] ['user'] ['apps'] ['admin'])
+    {
+        $items ['Database controls'] = egw::link ('/index.php', array(
+                'menuaction' => 'helloworld.helloworld_ui.db_controls'
+        ));
+    }
 
-	display_sidebox ($appname, $title, $items);
-	$title2 = "HTML";
-	$items2 = array(
-			array(
-					'text' => '<br>Not a link',
-					'nolang' => true,
-					'link' => false,
-					'icon' => false
-			),
-			array(
-					'text' => 
-						'<br><br>'.
-						'<label><input type="checkbox">HTML object</label>',
-					'nolang' => true,
-					'link' => false,
-					'icon' => false
-			),
-			array(
-					'text' => 
-						'<br><br>'.
-						'<table>' . 
-							'<tr><th>More</th><th>HTML</th></tr>' . 
-							'<tr><td>1</td><td>2</td></tr>' . 
-							'<tr><td>3</td><td>4</td></tr>' . 
-						'</table>',
-					'nolang' => true,
-					'link' => false,
-					'icon' => false
-			)
-	);
-	display_sidebox ($appname, $title2, $items2);
+    display_sidebox ($appname, $title, $items);
+    $title2 = "HTML";
+    $items2 = array(
+            array(
+                    'text' => '<br>Not a link',
+                    'nolang' => true,
+                    'link' => false,
+                    'icon' => false
+            ),
+            array(
+                    'text' => 
+                        '<br><br>'.
+                        '<label><input type="checkbox">HTML object</label>',
+                    'nolang' => true,
+                    'link' => false,
+                    'icon' => false
+            ),
+            array(
+                    'text' => 
+                        '<br><br>'.
+                        '<table>' . 
+                            '<tr><th>More</th><th>HTML</th></tr>' . 
+                            '<tr><td>1</td><td>2</td></tr>' . 
+                            '<tr><td>3</td><td>4</td></tr>' . 
+                        '</table>',
+                    'nolang' => true,
+                    'link' => false,
+                    'icon' => false
+            )
+    );
+    display_sidebox ($appname, $title2, $items2);
 }
 ```
 
@@ -258,26 +258,26 @@ There is a whole range of other hooks you can use. The most important ones are:
 ```php
 $setup_info['helloworld']['hooks'] = array(
 
-	//Populate the sidebox menu
-	'sidebox_menu' => "helloworld.helloworld_ui.sidebox_menu",
+    //Populate the sidebox menu
+    'sidebox_menu' => "helloworld.helloworld_ui.sidebox_menu",
 
-	//Create settings menu in EGroupwares settings link
-	'settings' => "helloworld_hooks::settings",
+    //Create settings menu in EGroupwares settings link
+    'settings' => "helloworld_hooks::settings",
 
-	//Verify settings once user is done editing them
-	'verify_settings' => "helloworld_hooks::verify_settings",
+    //Verify settings once user is done editing them
+    'verify_settings' => "helloworld_hooks::verify_settings",
 
-	//Access to the admin sidebox, where administration-settings can be changed
-	'admin' => "helloworld_hooks::admin",
+    //Access to the admin sidebox, where administration-settings can be changed
+    'admin' => "helloworld_hooks::admin",
 
-	//Access Control List. Determine who can do what.
-	'acl_rights' => "helloworld_hooks::acl_rights",
+    //Access Control List. Determine who can do what.
+    'acl_rights' => "helloworld_hooks::acl_rights",
 
-	//If you want to use categories
-	'categories' => "helloworld_hooks::categories",
+    //If you want to use categories
+    'categories' => "helloworld_hooks::categories",
 
-	//What to do if a user account is deleted
-	'deleteaccount' => "helloworld_hooks::deleteaccount"
+    //What to do if a user account is deleted
+    'deleteaccount' => "helloworld_hooks::deleteaccount"
 );
 ```
 
@@ -293,73 +293,73 @@ If your user account has access rights to the **Preferences** app, there will be
 ```php
 static function settings()
 {
-	$sel_options = array(
-			'a' => 'A',
-			'b' => 'B',
-			'c' => 'C'
-	);
-	$multi_sel_options = array(
-			'1' => '1',
-			'2' => '2',
-			'3' => '3'
-	);
+    $sel_options = array(
+            'a' => 'A',
+            'b' => 'B',
+            'c' => 'C'
+    );
+    $multi_sel_options = array(
+            '1' => '1',
+            '2' => '2',
+            '3' => '3'
+    );
 
-	$prefs = array();
-	$prefs ['section 1'] = array(
-			'type' => 'section',
-			'title' => 'Section 1',
-			'no_lang' => true,
-			'xmlrpc' => False,
-			'admin' => False
-	);
-	$prefs ['selection'] = array(
-			'type' => 'select',
-			'label' => 'Favourite letter:',
-			'name' => 'sel',
-			'values' => $sel_options,
-			'help' => 'This is a selection option',
-			'xmlrpc' => True,
-			'admin' => False,
-			'default' => 'b'
-	);
-	$prefs ['multiselection'] = array(
-			'type' => 'multiselect',
-			'label' => 'Favourite number:',
-			'name' => 'mulsel',
-			'values' => $multi_sel_options,
-			'help' => 'This is a multi selection option',
-			'xmlrpc' => True,
-			'admin' => False,
-			'default' => '1,3'
-	);
-	$prefs ['section 2'] = array(
-			'type' => 'section',
-			'title' => 'Section 2',
-			'no_lang' => true,
-			'xmlrpc' => False,
-			'admin' => False
-	);
-	$prefs ['text_input'] = array(
-			'type' => 'input',
-			'size' => 10,
-			'label' => 'Favourite instrument:',
-			'name' => 'favourite_instrument',
-			'help' => 'This is a text input option',
-			'default' => 'tuba',
-			'xmlrpc' => True,
-			'admin' => False
-	);
-	$prefs ['checkbox_option'] = array(
-			'type' => 'check',
-			'label' => 'Enable bugs',
-			'name' => 'checkbox',
-			'help' => 'This is a boolean option',
-			'default' => 'false',
-			'xmlrpc' => True,
-			'admin' => False
-	);
+    $prefs = array();
+    $prefs ['section 1'] = array(
+            'type' => 'section',
+            'title' => 'Section 1',
+            'no_lang' => true,
+            'xmlrpc' => False,
+            'admin' => False
+    );
+    $prefs ['selection'] = array(
+            'type' => 'select',
+            'label' => 'Favourite letter:',
+            'name' => 'sel',
+            'values' => $sel_options,
+            'help' => 'This is a selection option',
+            'xmlrpc' => True,
+            'admin' => False,
+            'default' => 'b'
+    );
+    $prefs ['multiselection'] = array(
+            'type' => 'multiselect',
+            'label' => 'Favourite number:',
+            'name' => 'mulsel',
+            'values' => $multi_sel_options,
+            'help' => 'This is a multi selection option',
+            'xmlrpc' => True,
+            'admin' => False,
+            'default' => '1,3'
+    );
+    $prefs ['section 2'] = array(
+            'type' => 'section',
+            'title' => 'Section 2',
+            'no_lang' => true,
+            'xmlrpc' => False,
+            'admin' => False
+    );
+    $prefs ['text_input'] = array(
+            'type' => 'input',
+            'size' => 10,
+            'label' => 'Favourite instrument:',
+            'name' => 'favourite_instrument',
+            'help' => 'This is a text input option',
+            'default' => 'tuba',
+            'xmlrpc' => True,
+            'admin' => False
+    );
+    $prefs ['checkbox_option'] = array(
+            'type' => 'check',
+            'label' => 'Enable bugs',
+            'name' => 'checkbox',
+            'help' => 'This is a boolean option',
+            'default' => 'false',
+            'xmlrpc' => True,
+            'admin' => False
+    );
 
-	return $prefs;
+    return $prefs;
 }
 ```
 
@@ -374,14 +374,14 @@ Before the settings are saved, you might want to verify them in case you have so
 ```php
 static function verify_settings($data)
 {
-	if ($data ['prefs'] ['favourite_instrument'] == "mayonnaise")
-	{
-		egw_framework::message ("Mayonnaise is not an instrument", "error");
-	}
-	if ($data ['prefs'] ['favourite_instrument'] == "horseradish")
-	{
-		egw_framework::message ("Horseradish isn't an instrument either", "error");
-	}
+    if ($data ['prefs'] ['favourite_instrument'] == "mayonnaise")
+    {
+        egw_framework::message ("Mayonnaise is not an instrument", "error");
+    }
+    if ($data ['prefs'] ['favourite_instrument'] == "horseradish")
+    {
+        egw_framework::message ("Horseradish isn't an instrument either", "error");
+    }
 }
 ```
 
@@ -393,14 +393,14 @@ To access the settings, you can read from `$GLOBALS['egw']->preferences->data[$a
 ```php
 //Get settings for favourite instrument
 $fav_instrument = 
-	$GLOBALS['egw']->preferences->data['helloworld']['favourite_instrument'];
+    $GLOBALS['egw']->preferences->data['helloworld']['favourite_instrument'];
 
 $items2[] = array(
-				'text' => "<br>Favourite Instrument: $fav_instrument",
-				'nolang' => true,
-				'link' => false,
-				'icon' => false
-			);
+                'text' => "<br>Favourite Instrument: $fav_instrument",
+                'nolang' => true,
+                'link' => false,
+                'icon' => false
+            );
 ```
 
 You can now set $favourite_instrument to anything you like, e.g. *"accordion"* and it will show up in the sidebox.
@@ -416,17 +416,17 @@ Using this hook, you can specify admin specific settings that will only be shown
 ```php
 static function admin()
 {
-	$items = Array(
-		'Site Configuration' => egw::link ('/index.php',
-			'menuaction=admin.uiconfig.index&appname=helloworld'),
-		'Custom fields' => egw::link ('/index.php',
-			'menuaction=admin.customfields.index&appname=helloworld'),
-		'Global Categories' => egw::link ('/index.php',
-			'menuaction=admin.admin_categories.index&appname=helloworld'),
-		'Main page' => egw::link ('/index.php',
-			'menuaction=helloworld.helloworld_ui.index')
-	);
-	display_section ('helloworld', 'Hello World', $items);
+    $items = Array(
+        'Site Configuration' => egw::link ('/index.php',
+            'menuaction=admin.uiconfig.index&appname=helloworld'),
+        'Custom fields' => egw::link ('/index.php',
+            'menuaction=admin.customfields.index&appname=helloworld'),
+        'Global Categories' => egw::link ('/index.php',
+            'menuaction=admin.admin_categories.index&appname=helloworld'),
+        'Main page' => egw::link ('/index.php',
+            'menuaction=helloworld.helloworld_ui.index')
+    );
+    display_section ('helloworld', 'Hello World', $items);
 }
 ```
 
@@ -443,13 +443,13 @@ ACL stands for Access Control List. Using this hook you can tell EGroupware of a
 ```php
 static function acl_rights($params)
 {
-	return array(
-		acl::READ    => 'read data',
-		acl::ADD     => 'add data',
-		acl::EDIT    => 'edit data',
-		acl::DELETE  => 'delete data',
-		acl::CUSTOM1 => 'sell data',
-	);
+    return array(
+        acl::READ    => 'read data',
+        acl::ADD     => 'add data',
+        acl::EDIT    => 'edit data',
+        acl::DELETE  => 'delete data',
+        acl::CUSTOM1 => 'sell data',
+    );
 }
 ```
 
@@ -465,7 +465,7 @@ To make use of EGroupwares category system, just use this hook and return true.
 ###### class.helloworld_hooks.inc.php:
 ```php
 static function categories() {
-	return true;
+    return true;
 }
 ```
 
