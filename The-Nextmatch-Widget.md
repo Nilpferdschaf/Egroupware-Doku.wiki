@@ -16,7 +16,7 @@ Double click on the pink rectangle that appears right below the Nextmatch header
 
 ![Creating the first header.](img/90-sort_header.png)
 
-Now add more headers to the template. Their _**Name**_s and _**Label**_s are:
+Now add more headers to the template. Their **_Name_** s and _**Label**_ s are:
 
 *   sname, Second Name
 *   position, Position
