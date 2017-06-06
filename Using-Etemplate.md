@@ -18,16 +18,16 @@ What we are going to create now is a small form to input a name, position and de
 ![The full UI](img/16-full_form.png)
 
 To start editing a new template, open the eTemplate editor and enter *"helloworld.index"* into the name field. By naming it this way, you tell EGW that you want to create a template called *index* for the app *"helloworld"*. You will see this naming convention a lot in the future. For now, it is important for you to remember to begin all template names with *"$appname."*.  
-Enter some version number and press **Save**. Just ignore the ***Template*** and ***Lang*** fields for now.
+Enter some version number and press **Save**. Just ignore the _**Template**_ and _**Lang**_ fields for now.
 
 Now hover with your mouse in the upper left corner of the big white area below the menu bar. A small pink rectangle should appear beneath the mouse pointer. If you can not find it, try pressing *Ctrl-A* to make it more visible. Once you have found it, double click to open the widget editor.
 
 ![Accessing the eTemplate Editor](img/07-pink_rectangle.png)
 ![Accessing the eTemplate Editor](img/08-widget_editor.png)
 
-There is quite a lot going on here. The first thing we will look at in detail is the dropdown menu labeled ***Type***. This determines what kind of UI element we want to create. Have a look through the list. The default type is ***Label***, but you can have all common UI elements and even some pre-configured selectors for dates, times, priorities, and many more.  
+There is quite a lot going on here. The first thing we will look at in detail is the dropdown menu labeled _**Type**_. This determines what kind of UI element we want to create. Have a look through the list. The default type is _**Label**_, but you can have all common UI elements and even some pre-configured selectors for dates, times, priorities, and many more.  
 You will also notice some structural widgets like grids, h- and vboxes, tables or tabs. These are different from normal widgets in that they can contain other widgets and lay them out in a predefined way.  
-If you take a look at the ***Path***, you will see that you are currently working within a grid structure. This is the default that is loaded every time you create a new template: Just a label within a 1x1 grid. To set the content of the label, type *"Position:"* into the ***Label*** field and click **Apply**. You should see your changes appear in the background.
+If you take a look at the _**Path**_, you will see that you are currently working within a grid structure. This is the default that is loaded every time you create a new template: Just a label within a 1x1 grid. To set the content of the label, type *"Position:"* into the _**Label**_ field and click **Apply**. You should see your changes appear in the background.
 
 ![Settings for position label](img/08.5-pos_label.png)
 
@@ -35,23 +35,23 @@ Have a look at the top row of selection boxes now. Here you have options to edit
 
 ![The newly appeared pink rectangle](img/09-new_pink_rectangle.png)
 
-Double click it to reopen the widget editor. Select ***Label*** as the ***Type*** and insert *"Department:"* as the content. Click **Apply** and watch you changes appear in the background. Use the selection boxes at the top to insert a second column into the grid, after the column we are in now.
+Double click it to reopen the widget editor. Select _**Label**_ as the _**Type**_ and insert *"Department:"* as the content. Click **Apply** and watch you changes appear in the background. Use the selection boxes at the top to insert a second column into the grid, after the column we are in now.
 
-There are two new pink rectangles now, one after each label. Double click the top one. This time the ***Type*** should be ***Text***. Click **Apply** and a text box will appear in the template view in the background. Now enter *"Enter position"* into the field after ***blurText*** and hit **Apply** again. The string will appear inside the text box. We will also give this text box an identifier by which we can address it from our code. That is what the ***Name*** field is for. Insert the string *"position"* here and then hit **Apply** one more time.
+There are two new pink rectangles now, one after each label. Double click the top one. This time the _**Type**_ should be _**Text**_. Click **Apply** and a text box will appear in the template view in the background. Now enter *"Enter position"* into the field after _**blurText**_ and hit **Apply** again. The string will appear inside the text box. We will also give this text box an identifier by which we can address it from our code. That is what the _**Name**_ field is for. Insert the string *"position"* here and then hit **Apply** one more time.
 
 ![Settings for position text box.](img/10-position_text.png)
 
-Take a look at ***Path*** again. You might notice the arrows that have appeared here. You can use these to navigate within the grid. Play around with these to make yourself familiar with the navigation. You can also go up a level by clicking on **grid**. This allows you to change settings for the grid itself. To get back, click on the little **x** that has now appeared in the path. It is meant to resemble an arrow pointing away from you and into the screen, meaning "Go inside". Using the arrows, navigate to the one widget we have not touched yet, the one after ***Department:*** and underneath ***Enter position***. Its ***Type*** will be ***Select Box*** and its ***Name*** *"dep_id"*. Click **Apply** again.
+Take a look at _**Path**_ again. You might notice the arrows that have appeared here. You can use these to navigate within the grid. Play around with these to make yourself familiar with the navigation. You can also go up a level by clicking on **grid**. This allows you to change settings for the grid itself. To get back, click on the little **x** that has now appeared in the path. It is meant to resemble an arrow pointing away from you and into the screen, meaning "Go inside". Using the arrows, navigate to the one widget we have not touched yet, the one after _**Department:**_ and underneath _**Enter position**_. Its _**Type**_ will be _**Select Box**_ and its _**Name**_ *"dep_id"*. Click **Apply** again.
 
 ![Settings for the department selector](img/11-department_box.png)
 
-Now navigate to the grid widget by using the grid link after ***Path*** again. At the top, instead of the options for inserting rows and columns into the grid, you now have options to insert widgets before and after the grid itself. Use these options to insert a widget before the grid. Set its ***Type*** to ***HBox*** and put a *"4"* into the ***Options*** field. This last step ensures the hbox will have space for exactly four widgets, which will be aligned horizontally in a row. Click **Apply** to make the changes visible. Then navigate into the hbox (press the x after ***Path***) and insert two labels and two text fields, such that the form looks like the picture below. Set the ***Name*** options of the first and second text field to *"fname"* and *"sname"*, respectively.
+Now navigate to the grid widget by using the grid link after _**Path**_ again. At the top, instead of the options for inserting rows and columns into the grid, you now have options to insert widgets before and after the grid itself. Use these options to insert a widget before the grid. Set its _**Type**_ to _**HBox**_ and put a *"4"* into the _**Options**_ field. This last step ensures the hbox will have space for exactly four widgets, which will be aligned horizontally in a row. Click **Apply** to make the changes visible. Then navigate into the hbox (press the x after _**Path**_) and insert two labels and two text fields, such that the form looks like the picture below. Set the _**Name**_ options of the first and second text field to *"fname"* and *"sname"*, respectively.
 
 ![Creating a new widget before the grid](img/11.5-create_hbox.png) 
 ![Settings for the hbox.](img/11.6-hbox.png) 
 ![The form with the name fields](img/11.7-name_fields.png)
 
-For the submit button, navigate back to the grid widget again. Create a new widget after the grid, set its ***Type*** to ***Submit Button*** and set both the ***Label*** and ***Name*** to *"submit"*. Finally, click **Save**.
+For the submit button, navigate back to the grid widget again. Create a new widget after the grid, set its _**Type**_ to _**Submit Button**_ and set both the _**Label**_ and _**Name**_ to *"submit"*. Finally, click **Save**.
 
 ![Creating a new widget after the grid](img/12-create_button.png) 
 ![Settings for the submit button.](img/13-save.png)
@@ -125,7 +125,7 @@ public $public_functions = array(
 
 EGroupware only allows calling functions through the menuaction parameter which are registered in this array. Otherwise, it would be easy to call any function by passing the corresponding string to the menuaction.
 
-Reopen the app in EGroupware. You will see the form you created. It does not do anything though. Clicking on **Submit** just resets everything. This is no surprise, because there is nothing interesting happening inside the `index()` function. This will change now. Quickly go back to the eTemplate editor and add a ***Text Area*** underneath the **Submit** button. Name it debug and tick the ***readonly*** option. Now it will only be possible to edit the content of the text area through code. It will also be invisible unless it has content, so do not wonder if you can not see it yet.
+Reopen the app in EGroupware. You will see the form you created. It does not do anything though. Clicking on **Submit** just resets everything. This is no surprise, because there is nothing interesting happening inside the `index()` function. This will change now. Quickly go back to the eTemplate editor and add a _**Text Area**_ underneath the **Submit** button. Name it debug and tick the _**readonly**_ option. Now it will only be possible to edit the content of the text area through code. It will also be invisible unless it has content, so do not wonder if you can not see it yet.
 
 ![Settings for the debug text area.](img/14-debug.png)
 

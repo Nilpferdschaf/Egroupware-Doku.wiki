@@ -91,7 +91,7 @@ To install the application, you should now go to [http://$your_domain/egroupware
 ![The EGroupware setup page](img/00-setup_page.png) 
 ![Installing an App](img/01-install.png)
 
-There is one more step, which is giving you the rights to actually launch the application. To do so, go back to [http://$your_domain/egroupware/]() and log in again, this time using an account with admin rights. Select the admin-tab on the left, right click on your account, choose **Access Control**, click on **Add**, tick ***Hello World***, press **OK** and then **Close**.  
+There is one more step, which is giving you the rights to actually launch the application. To do so, go back to [http://$your_domain/egroupware/]() and log in again, this time using an account with admin rights. Select the admin-tab on the left, right click on your account, choose **Access Control**, click on **Add**, tick _**Hello World**_, press **OK** and then **Close**.  
 Refresh the page and you should see **helloworld** in the sidebar. Click on it.
 
 ![Choose Access Control on the admin page](img/02-admin_page.png) 

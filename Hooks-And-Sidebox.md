@@ -430,7 +430,7 @@ static function admin()
 }
 ```
 
-If you now go to the **Admin** app and open the ***Applications*** tab, you will see the entry for **helloworld** that you have just defined.
+If you now go to the **Admin** app and open the _**Applications**_ tab, you will see the entry for **helloworld** that you have just defined.
 
 ![The admin menu for the app](img/21-admin_menu.png)
 
@@ -453,7 +453,7 @@ static function acl_rights($params)
 }
 ```
 
-Now you can click on **Access** in the top menu, right next to **Preferences**. Click **Add** and select ***helloworld***. You can now determine who can do what to whose data based on your custom access controls.
+Now you can click on **Access** in the top menu, right next to **Preferences**. Click **Add** and select _**helloworld**_. You can now determine who can do what to whose data based on your custom access controls.
 
 ![The acl custom list](img/22-acl.png)
 

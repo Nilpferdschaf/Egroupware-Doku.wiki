@@ -12,16 +12,16 @@ Open up the eTemplate editor to begin and click on **DB tools** in the sidebox. 
 
 ![Click on DB tools](img/24-db_tools.png)
 
-To create your first table, select your application (***helloworld*** if you are following the tutorial) from the ***Application*** dropdown, then enter *"departments"* into the text field on the right. Now click on **Add table** to start editing.
+To create your first table, select your application (_**helloworld**_ if you are following the tutorial) from the _**Application**_ dropdown, then enter *"departments"* into the text field on the right. Now click on **Add table** to start editing.
 
 ![The table editor](img/25-table_editor.png) 
 ![Adding the departments table](img/26-add_departments.png)
 
-Now that you have created the table it is time to add the columns. For the first one, enter *"dep_id"* as ***Column name***. Set the ***Type*** to ***int*** and tick the check boxes ***NOT NULL***, ***Primary Key*** and ***Unique***. Now click on the **Add Column** button (The page symbol with a small +-sign, you can see it in the screenshot below).
+Now that you have created the table it is time to add the columns. For the first one, enter *"dep_id"* as _**Column name**_. Set the _**Type**_ to _**int**_ and tick the check boxes _**NOT NULL**_, _**Primary Key**_ and _**Unique**_. Now click on the **Add Column** button (The page symbol with a small +-sign, you can see it in the screenshot below).
 
 ![Creating the column for dep_id](img/27-add_dep_id)
 
-A new column has appeared. For this one, use *"dep_name"*, ***varchar***, ***NOT NULL*** and ***Unique*** as in the screenshot below.
+A new column has appeared. For this one, use *"dep_name"*, _**varchar**_, _**NOT NULL**_ and _**Unique**_ as in the screenshot below.
 
 You are now almost ready to click **Write tables**. Before you do, make sure EGroupware has writing rights to the `helloworld/setup/` folder. If this is not the case, execute
 
@@ -516,7 +516,7 @@ Of course you might also want to delete or update existing database records. To 
 
 ![New controls for deleting and updating records.](img/34-modified_template)
 
-You should be able to create this yourself with the help of the [previous section](../using_etemplate). If you want to copy-paste the code that follows, you will need to set the ***Name*** option in the editor of the select box, text fields and submit buttons to:
+You should be able to create this yourself with the help of the [previous section](../using_etemplate). If you want to copy-paste the code that follows, you will need to set the _**Name**_ option in the editor of the select box, text fields and submit buttons to:
 
 *   Text field "First name" : select[fname]
 *   Text field "Second name" : select[sname]
@@ -527,9 +527,9 @@ You should be able to create this yourself with the help of the [previous sectio
 *   Select box : change[dep_id]
 *   Submit Button "Modify" : modify
 
-Note that setting the ***Name*** of a widget to *"$namespace[$key]"* makes Egroupware group all widgets with equal `$namespace` into the same subarray of `$content`. This means that $content will not have entries like *"change[fname]"* or *"change[position]"*. It will, however, have an entry *"change"*, which in turn will have the keys *"fname"*, *"sname"*, *"position"* and *"dep_id"*. Doing things this way keeps the `$content` array nice and organized and prevents accidentally using the same name twice.
+Note that setting the _**Name**_ of a widget to *"$namespace[$key]"* makes Egroupware group all widgets with equal `$namespace` into the same subarray of `$content`. This means that $content will not have entries like *"change[fname]"* or *"change[position]"*. It will, however, have an entry *"change"*, which in turn will have the keys *"fname"*, *"sname"*, *"position"* and *"dep_id"*. Doing things this way keeps the `$content` array nice and organized and prevents accidentally using the same name twice.
 
-When you do this, you will see that Egroupware automatically adds a little trashcan inside the delete button, if the ***Name*** option is set to *"delete"*. EGW recognizes quite a few keywords in this manner. Others you can try are *"close"*,*"cancel"*,*"edit"* or *"create"*. You will learn more about this feature in the section about [Images and CSS](Images-And-CSS).
+When you do this, you will see that Egroupware automatically adds a little trashcan inside the delete button, if the _**Name**_ option is set to *"delete"*. EGW recognizes quite a few keywords in this manner. Others you can try are *"close"*,*"cancel"*,*"edit"* or *"create"*. You will learn more about this feature in the section about [Images and CSS](Images-And-CSS).
 
 Copy the `delete()` and `update()` functions below into `helloworld_so`
 

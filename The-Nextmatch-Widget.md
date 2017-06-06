@@ -6,27 +6,27 @@ The Nextmatch widget is a part of eTemplate that will come in very handy wheneve
 
 ### Setup through the eTemplate editor
 
-The Nextmatch widget is an eTemplate widget just like all the other UI elements. If you want to use one, you need add it to the UI via the eTemplate editor. Open the `helloworld.db_controls` template file and add a new widget after the debug text area. Set the ***Type*** of the widget to ***Nextmatch***, its ***Name*** to *"nm"* and fill in the ***Options*** field with *"helloworld.db_controls.rows"*. The result should look like the screenshot below.
+The Nextmatch widget is an eTemplate widget just like all the other UI elements. If you want to use one, you need add it to the UI via the eTemplate editor. Open the `helloworld.db_controls` template file and add a new widget after the debug text area. Set the _**Type**_ of the widget to _**Nextmatch**_, its _**Name**_ to *"nm"* and fill in the _**Options**_ field with *"helloworld.db_controls.rows"*. The result should look like the screenshot below.
 
 ![Adding the Nextmatch Widget.](img/86-add_nm_widget.png) ![The nm widget as part of the app.](img/87-added_nm_widget.png)
 
-Double click on the pink rectangle that appears right below the Nextmatch header when you hover over it. There will be an error *"Error: Template not found"*. The widget looks for a template `helloworld.db_controls.rows` as specified by the ***Options*** field. Create this template to continue.
+Double click on the pink rectangle that appears right below the Nextmatch header when you hover over it. There will be an error *"Error: Template not found"*. The widget looks for a template `helloworld.db_controls.rows` as specified by the _**Options**_ field. Create this template to continue.
 
-![Adding the rows template.](img/88-pink_rectangle.png) ![Adding the rows template.](img/89-rows_template.png) This template will contain the body of the Nextmatch widget. The body will basically be an HTML table with a row of table headers and multiple rows of table data. It consists of a grid with two rows, where the first row is made up of the table headers and the second row contains the items that will be displayed inside the table. Start creating the body by opening the widget editor and adding a new ***Nextmatch Sort Header***. Set the ***Name*** to fname and the ***Label*** to *"First name"*
+![Adding the rows template.](img/88-pink_rectangle.png) ![Adding the rows template.](img/89-rows_template.png) This template will contain the body of the Nextmatch widget. The body will basically be an HTML table with a row of table headers and multiple rows of table data. It consists of a grid with two rows, where the first row is made up of the table headers and the second row contains the items that will be displayed inside the table. Start creating the body by opening the widget editor and adding a new _**Nextmatch Sort Header**_. Set the _**Name**_ to fname and the _**Label**_ to *"First name"*
 
 ![Creating the first header.](img/90-sort_header.png)
 
-Now add more headers to the template. Their ***Name***s and ***Label***s are:
+Now add more headers to the template. Their _**Name**_s and _**Label**_s are:
 
 *   sname, Second Name
 *   position, Position
 *   dep_name, Department
 
-The ***Label*** texts are just what will be shown on the header, while the ***Name*** tells eTemplate where to put the data. When you are done adding the table headers, it should look like this:
+The _**Label**_ texts are just what will be shown on the header, while the _**Name**_ tells eTemplate where to put the data. When you are done adding the table headers, it should look like this:
 
 ![All the headers, once they are created.](img/91-sort_headers.png)
 
-The second row will be entirely made up of labels, because the table will display nothing but strings. It is important to set their ***Name***s correctly. These are all instances of the following scheme: *"${row}[key]"*. When eTemplate parses this string and creates the table rows, it will automatically replace *"${row}"* with an identifier for the data point that will be displayed in that row. The data points will later be given to the widget via arrays of `$key => $value` pairs and the `$value`s of the different data points will be shown under the corresponding `$key` column. Keeping all this in mind, set the ***Name*** option of the labels in the second row to these values:
+The second row will be entirely made up of labels, because the table will display nothing but strings. It is important to set their _**Name**_s correctly. These are all instances of the following scheme: *"${row}[key]"*. When eTemplate parses this string and creates the table rows, it will automatically replace *"${row}"* with an identifier for the data point that will be displayed in that row. The data points will later be given to the widget via arrays of `$key => $value` pairs and the `$value`s of the different data points will be shown under the corresponding `$key` column. Keeping all this in mind, set the _**Name**_ option of the labels in the second row to these values:
 
 *   ${row}[fname]
 *   ${row}[sname]
@@ -78,7 +78,7 @@ function init_nextmatch(&$content)
 }
 ```
 
-Add this function to `helloworld_ui`. There are all sorts of parameters being set here and there are many more. To find out what they all do, take a look at `$egw_installation/etemplate/inc/class.etemplate_widget_nextmatch.inc.php`. The most important one for now is ***get_rows***. With this you can set a callback function that Nextmatch uses to fetch the data that will be displayed. Implementing this function is quite easy.
+Add this function to `helloworld_ui`. There are all sorts of parameters being set here and there are many more. To find out what they all do, take a look at `$egw_installation/etemplate/inc/class.etemplate_widget_nextmatch.inc.php`. The most important one for now is _**get_rows**_. With this you can set a callback function that Nextmatch uses to fetch the data that will be displayed. Implementing this function is quite easy.
 
 ###### class.helloworld_so.inc.php
 ```php
@@ -200,7 +200,7 @@ function init_nextmatch(&$content)
 
 All this does is set `$nm_settings['actions']` to an array that encodes the actions that should be displayed to the user. The array contains `$key => $value` pairs, where `$key` is an identifier for the action and `$value` an array containing its parameters. The parameters that are set by this array are also described in `class.etemplate_widget_nextmatch.inc.php`.
 
-Right clicking on an entry will now reveal a context menu, where you can choose to select or to delete it. Both options will not do anything at the moment. The functionality behind them needs to be added first. The chosen ***nm_action*** for both actions in this case is submit. This means that once an action is clicked by a user, the callback that was given for the call to `etemplate->exec()` will be executed. The callback in this case is `helloworld_ui->db_control()`.
+Right clicking on an entry will now reveal a context menu, where you can choose to select or to delete it. Both options will not do anything at the moment. The functionality behind them needs to be added first. The chosen _**nm_action**_ for both actions in this case is submit. This means that once an action is clicked by a user, the callback that was given for the call to `etemplate->exec()` will be executed. The callback in this case is `helloworld_ui->db_control()`.
 
 ###### class.hellworld_ui.inc.php
 ```php
@@ -227,7 +227,7 @@ function db_controls($content = null)
 }
 ```
 
-As you can see, eTemplate tells us which action was selected by writing its identifier to `$content['nm']['action']`. The selected rows are written to `$content['nm']['selected']`. The rows are identified by the field that is defined by the ***row_id*** parameter for the Nextmatch widget, which in this case is set to *"emp_id"*. `$content['nm']['selected']` will therefore be a list of emp_ids.
+As you can see, eTemplate tells us which action was selected by writing its identifier to `$content['nm']['action']`. The selected rows are written to `$content['nm']['selected']`. The rows are identified by the field that is defined by the _**row_id**_ parameter for the Nextmatch widget, which in this case is set to *"emp_id"*. `$content['nm']['selected']` will therefore be a list of emp_ids.
 
 The functions `helloworld_bo->delete_employee_by_id()` and `helloworld_bo->read_employee()` only pass the function call through to the stack object.
 
