@@ -1,4 +1,4 @@
-[<< The Nextmatch Widget](The-Nextmatch-Widget)[Javascript >>](Javascript)
+[<< Prev: The Nextmatch Widget](5-The-Nextmatch-Widget)
 
 ## Images and CSS
 
@@ -144,6 +144,6 @@ This is all you need to know to get started with CSS and images in Egroupware. Y
 
 You can download the result of this section [here](../../downloads/06-images_and_css.zip).
 
-[<< The Nextmatch Widget](The-Nextmatch-Widget)[Javascript >>](Javascript)
+[Next: Javascript >>](Code-Corner-7-Javascript)
 
 [^ Back to top](#top)

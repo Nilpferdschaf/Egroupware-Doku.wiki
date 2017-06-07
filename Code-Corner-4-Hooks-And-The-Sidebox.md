@@ -1,4 +1,4 @@
-[<< Database Tools](Database-Tools)[The NextMatch Widget >>](Nextmatch)
+[<< Prev: Database Tools](Code-Corner-3-Database-Tools)
 
 ## Using hooks and accessing the sidebox
 
@@ -485,6 +485,6 @@ Your new knowledge of the different hooks in EGroupware gives you access to all 
 
 You can download the result of this section [here](../../downloads/04-hooks_and_sidebox.zip).
 
-[<< Database Tools](Database-Tools)[The NextMatch Widget >>](Nextmatch)
+[Next: The NextMatch Widget >>](Code-Corner-5-The-Nextmatch-Widget)
 
 [^ Back to top](#top)

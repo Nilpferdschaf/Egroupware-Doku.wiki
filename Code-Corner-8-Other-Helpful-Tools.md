@@ -1,4 +1,4 @@
-[<< Javascript](Javascript)[Back to Index >>](Index)
+[<< Prev: Javascript](Code-Corner-7-Javascript)
 
 ## Other Helpful Tools
 
@@ -141,6 +141,6 @@ This concludes the tutorial. If you have played around with everything that was 
 
 Congratulations, you can now rightly call yourself an EGroupware developer.
 
-[<< Javascript](Javascript)[Back to Index >>](Index)
+[Back to Index >>](Code-Corner-0-Index)
 
 [^ Back to top](#top)

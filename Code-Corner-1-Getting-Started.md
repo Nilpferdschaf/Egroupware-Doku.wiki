@@ -1,4 +1,4 @@
-[<< Index](Index) [Using eTemplate >>](Using-Etemplate)
+[<< Prev: Index](Code-Corner-0-Index)
 
 ## Writing Apps for EGroupware: Getting started
 
@@ -108,6 +108,6 @@ Next up, we will have a look at using eTemplate, EGroupwares very own templating
 
 You can download the result of this section [here](../../downloads/01-getting_started.zip).
 
-[Using eTemplate >>](Using-Etemplate)
+[Next: Using eTemplate >>](Code-Corner-2-Using-Etemplate)
 
 [^ Back to top](#top)
