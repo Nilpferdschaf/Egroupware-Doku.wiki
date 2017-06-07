@@ -1,7 +1,5 @@
 [<< Prev.: Getting Started](Code-Corner-1-Getting-Started)
 
-[Back to Index](Index)
-
 ## Using eTemplate
 
 eTemplate is the custom templating language used by EGroupware. It is based on XML, but luckily you do not need to worry about that most of the time. EGroupware comes included with a graphical editor for eTemplates. Some features are missing from it, so you will have to dive into the code sometimes, but thanks to the XML structure, editing is relatively straightforward.
@@ -228,7 +226,7 @@ As you have probably guessed by now, eTemplate is quite powerful, but also exten
 
 ### Download
 
-You can download the result of this section [here](../../downloads/02-using_etemplate.zip).
+You can download the result of this section [here](downloads/02-using_etemplate.zip).
 
 [Next: Database Tools >>](Code-Corner-3-Database-Tools)
 

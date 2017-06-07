@@ -699,7 +699,7 @@ They way it is right now, the app looks a little bit ugly. Everything is on a si
 
 ### Download
 
-You can download the result of this section [here](../../downloads/03-database_tools.zip).
+You can download the result of this section [here](downloads/03-database_tools.zip).
 
 [<< Next: Using Etemplate](Code-Corner-4-Hooks-And-The-Sidebox)
 

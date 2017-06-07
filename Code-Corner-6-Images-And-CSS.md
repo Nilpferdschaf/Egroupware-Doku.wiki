@@ -142,7 +142,7 @@ This is all you need to know to get started with CSS and images in Egroupware. Y
 
 ### Download
 
-You can download the result of this section [here](../../downloads/06-images_and_css.zip).
+You can download the result of this section [here](downloads/06-images_and_css.zip).
 
 [Next: Javascript >>](Code-Corner-7-Javascript)
 

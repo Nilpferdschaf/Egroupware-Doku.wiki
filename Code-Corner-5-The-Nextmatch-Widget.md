@@ -298,7 +298,7 @@ The Nextmatch widget is an incredibly powerful tool for displaying lists of data
 
 ### Download
 
-You can download the result of this section [here](../../downloads/05-nextmatch_widget.zip).
+You can download the result of this section [here](downloads/05-nextmatch_widget.zip).
 
 [Next: Images and CSS >>](Code-Corner-6-Images-And-CSS)
 

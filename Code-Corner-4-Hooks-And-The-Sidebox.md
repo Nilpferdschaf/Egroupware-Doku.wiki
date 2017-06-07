@@ -483,7 +483,7 @@ Your new knowledge of the different hooks in EGroupware gives you access to all 
 
 ### Download
 
-You can download the result of this section [here](../../downloads/04-hooks_and_sidebox.zip).
+You can download the result of this section [here](downloads/04-hooks_and_sidebox.zip).
 
 [Next: The NextMatch Widget >>](Code-Corner-5-The-Nextmatch-Widget)
 
