@@ -1,4 +1,6 @@
-[<< Prev.: Getting Started](Code-Corner-1:-Getting-Started)
+[<< Prev: Getting Started](Code-Corner-1-Getting-Started)
+
+[Back to Index](Index)
 
 ## Using eTemplate
 
@@ -226,8 +228,8 @@ As you have probably guessed by now, eTemplate is quite powerful, but also exten
 
 ### Download
 
-You can download the result of this section [here](downloads/02-using_etemplate.zip).
+You can download the result of this section [here](../../downloads/02-using_etemplate.zip).
 
-[Next: Database Tools >>](Code-Corner-3:-Database-Tools)
+[Next: Database Tools >>](Code-Corner-3-Database-Tools)
 
 [^ Back to top](#top)
