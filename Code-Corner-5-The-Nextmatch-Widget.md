@@ -1,4 +1,4 @@
-[<< Prev: Using Hooks and Accessing the Sidebox](Code-Corner-4-Hooks-And-The-Sidebox)
+[<< Prev.: Using Hooks and Accessing the Sidebox](Code-Corner-4-Hooks-And-The-Sidebox)
 
 ## The Nextmatch Widget
 

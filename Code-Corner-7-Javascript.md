@@ -1,4 +1,4 @@
-[<< Prev: Images and CSS](Code-Corner-6-Images-And-CSS)
+[<< Prev.: Images and CSS](Code-Corner-6-Images-And-CSS)
 
 ## JavaScript
 

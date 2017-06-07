@@ -1,4 +1,4 @@
-[<< Prev: Index](Code-Corner-0-Index)
+[<< Prev.: Index](Code-Corner-0-Index)
 
 ## Writing Apps for EGroupware: Getting started
 

@@ -1,4 +1,4 @@
-[<< Prev: Getting Started](Code-Corner-1-Getting-Started)
+[<< Prev.: Getting Started](Code-Corner-1-Getting-Started)
 
 [Back to Index](Index)
 

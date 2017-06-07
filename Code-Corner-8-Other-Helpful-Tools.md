@@ -1,4 +1,4 @@
-[<< Prev: Javascript](Code-Corner-7-Javascript)
+[<< Prev.: Javascript](Code-Corner-7-Javascript)
 
 ## Other Helpful Tools
 

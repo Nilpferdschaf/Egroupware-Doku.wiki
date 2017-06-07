@@ -1,4 +1,4 @@
-[<< Prev: Using Etemplate](Code-Corner-2-Using-Etemplate)
+[<< Prev.: Using Etemplate](Code-Corner-2-Using-Etemplate)
 
 ## EGroupware's Database Tools
 

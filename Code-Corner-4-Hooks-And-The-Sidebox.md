@@ -1,4 +1,4 @@
-[<< Prev: Database Tools](Code-Corner-3-Database-Tools)
+[<< Prev.: Database Tools](Code-Corner-3-Database-Tools)
 
 ## Using hooks and accessing the sidebox
 
