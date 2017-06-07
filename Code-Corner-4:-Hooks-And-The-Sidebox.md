@@ -485,6 +485,6 @@ Your new knowledge of the different hooks in EGroupware gives you access to all 
 
 You can download the result of this section [here](downloads/04-hooks_and_sidebox.zip).
 
-[Next: The NextMatch Widget >>](Code-Corner-5-The-Nextmatch-Widget)
+[Next: The Nextmatch Widget >>](Code-Corner-5-The-Nextmatch-Widget)
 
 [^ Back to top](#top)
