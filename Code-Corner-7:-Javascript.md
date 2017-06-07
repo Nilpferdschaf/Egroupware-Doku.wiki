@@ -1,4 +1,4 @@
-[<< Prev.: Images and CSS](Code-Corner-6-Images-And-CSS)
+[<< Prev.: Images and CSS](Code-Corner-6:-Images-And-CSS)
 
 ## JavaScript
 
@@ -273,6 +273,6 @@ You should now have a good idea how the EGroupware JavaScript library works and 
 
 You can download the result of this section [here](downloads/07-javascript.zip).
 
-[Next: Other Helpful Tools >>](Code-Corner-8-Other-Helpful-Tools)
+[Next: Other Helpful Tools >>](Code-Corner-8:-Other-Helpful-Tools)
 
 [^ Back to top](#top)
