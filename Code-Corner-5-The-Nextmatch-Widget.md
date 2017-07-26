@@ -102,7 +102,7 @@ function db_controls($content = null)
 
     $this->init_nextmatch ($content);
 
-    $tmpl = new etemplate_new ('helloworld.db_controls');
+    $tmpl = new Etemplate ('helloworld.db_controls');
     $tmpl->exec ('helloworld.helloworld_ui.db_controls', $content, $selection_options);
 }
 ```

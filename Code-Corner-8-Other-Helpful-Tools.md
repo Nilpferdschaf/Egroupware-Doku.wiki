@@ -61,7 +61,7 @@ This works mostly like downloading files works usually, except now there are spe
 
 ### Translation Tools
 
-The translation tools can be used if you want to support multiple languages in your app. You might have already seen the link to them in the sidebox of the eTemplate editor.
+The translation tools can be used if you want to support multiple languages in your app. You can add them like any other plugin via the access control dialog in the admin app. Once you are done, it will show up in the sidebar.
 
 ![The link to the translation tools](img/75-translation_tools.png)
 
@@ -117,11 +117,11 @@ The last thing you need to know is a bit of trivia on how to navigate EGroupware
 
 #### API functions
 
-All API functions that EGroupware provides are somewhere within the `phpgwapi` directory. The most notable files are `phpgwapi/inc/class.egw_framework.inc.php` and `phpgwapi/inc/class.html.inc.php`. These provide all the static functions that enable you to display messages or enable file downloads. Basically all HTML-related features you can not use with eTemplate.
+All API functions that EGroupware provides are somewhere within the `phpgwapi` and `api` directories. Though you should be aware that `phpgwapi` is slowly being deprecated and will be phased out over time. The most notable files are `phpgwapi/inc/class.egw_framework.inc.php` and `phpgwapi/inc/class.html.inc.php`. These provide all the static functions that enable you to display messages or enable file downloads. Basically all HTML-related features you can not use with eTemplate.
 
 #### eTemplate
 
-Speaking of which, everything related to eTemplate is inside the `etemplate/` folder. Most of the functionality is implemented in Javascript, so you should look inside `etemplate/js/` first.
+Speaking of which, everything related to eTemplate is inside the `api/src/etemplate/` and `api/js/etemplate/` folder. Most of the functionality is implemented in Javascript, so you should look inside `api/js/etemplate/` first.
 
 #### Calendar, Mail and Admin
 

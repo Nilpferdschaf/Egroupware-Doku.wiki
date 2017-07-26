@@ -73,6 +73,7 @@ As previously mentioned, most of the code should be inside the `helloworld/inc/`
 ###### class.helloworld_ui.inc.php:
 ```php
 <?php
+use EGroupware\Api\Etemplate;
 
 class helloworld_ui {
 
@@ -92,15 +93,18 @@ class helloworld_ui {
             'dep_id' => $departments
         );
 
-        $tmpl = new etemplate_new ('helloworld.index');
+        $tmpl = new Etemplate ('helloworld.index');
         $tmpl->exec ('helloworld.helloworld_ui.index', $content, $selection_options);
     }
 }
 ```
 
-Note that the function is named `index()` after the template you just created. It does not have to be the same name, but again, it is convention to make it so. Let us take a closer look at the last two lines. First of all, we create a new etemplate-object called `$tmpl`. The constructor takes one argument, which is the name of our template file.
+Note that the function is named `index()` after the template you just created. It does not have to be the same name, but again, it is convention to do it like this. Let us take a closer look at the last two lines. First of all, we create a new etemplate-object called `$tmpl`. The constructor takes one argument, which is the name of our template file.
 
 In the final line, the `exec()` function is called. This function automatically generates the entire page, without any additional work required. It takes three arguments, the first is a callback string in the format *"$app.$class.$function"*. This method is called whenever the user submits data back to the server, as will be the case once you click on the submit button. The second argument is the `$content` array. It contains all the information needed to populate the template with content. There is nothing to populate at this point, so it will be empty. The last argument is an array used to populate things like selection boxes, content lists, or content trees. We use it to set some options for the department selection box.
+
+You should also note the import on the first line, `EGroupware\Api\Etemplate`.
+It is required to use the classes that belong to eTemplate.
 
 If you go to EGroupware and open the app, you will see... Hello World!. That's because we still need to edit `helloworld/index.php` to point to the newly created function. Delete everything that is in there at the moment and replace it with
 
@@ -157,7 +161,7 @@ function index($content = null)
         'dep_id' => $departments
     );
 
-    $tmpl = new etemplate_new ('helloworld.index');
+    $tmpl = new Etemplate ('helloworld.index');
     $tmpl->exec ('helloworld.helloworld_ui.index', $content, $selection_options);
 }
 ```
@@ -171,6 +175,7 @@ Defining the `$departments` array inside the `index()` function is bad style. Th
 ###### class.helloworld_ui.inc.php:
 ```php
 <?php
+use EGroupware\Api\Etemplate;
 
 class helloworld_ui
 {
@@ -210,7 +215,7 @@ class helloworld_ui
                 'dep_id' => $this->departments
         );
 
-        $tmpl = new etemplate_new ('helloworld.index');
+        $tmpl = new Etemplate ('helloworld.index');
         $tmpl->exec ('helloworld.helloworld_ui.index', $content, $selection_options);
     }
 }

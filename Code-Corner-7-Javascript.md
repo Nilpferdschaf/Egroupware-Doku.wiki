@@ -114,7 +114,7 @@ If you want to manipulate the user interface with JavaScript, it is helpful to k
 
 #### Class diagram of selected widgets and functions
 
-As we have seen earlier, the `getWidgetById()` function can be used to get an eTemplate 2 UI widget object. Widgets all augment the `et2_widget` prototype. Its source code can be found at `$egw_install/etemplate/js/et2_core_widget.js`. The augmentations can be found inside the `$egw_install/etemplate/js/et2_widget_$widgettype.js` files.
+As we have seen earlier, the `getWidgetById()` function can be used to get an eTemplate 2 UI widget object. Widgets all augment the `et2_widget` prototype. Its source code can be found at `$egw_install/api/js/etemplate/et2_core_widget.js`. The augmentations can be found inside the `$egw_install/api/js/etemplate/et2_widget_$widgettype.js` files.
 
 If you want to know the architecture of the et2 JavaScript library, you can take a look at the following class diagram (click to enlarge). It does not contain every widget, attribute and function in the entire library, but it will give you a good overview about the different augmentations and functionalities.
 
@@ -217,7 +217,7 @@ You can now directly access all JavaScript objects that are part of your app thr
 
 ![The helloworld object.](img/67-helloworld_object.png)
 
-Now it is time to play around. Try out the different functions from the library and see what they do and how they work. If you have no idea what a function might do, you are encouraged to check out its source code in the corresponding `etemplate/js/et2_*.js` file. The class diagram from earlier is very helpful for this, because it shows you how everything augments everything else.
+Now it is time to play around. Try out the different functions from the library and see what they do and how they work. If you have no idea what a function might do, you are encouraged to check out its source code in the corresponding `api/js/etemplate/et2_*.js` file. The class diagram from earlier is very helpful for this, because it shows you how everything augments everything else.
 
 ###### Developer console: 
 ```sh

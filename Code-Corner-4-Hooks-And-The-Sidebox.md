@@ -93,7 +93,7 @@ public $public_functions = array(
 
 function db_controls()
 {
-    $tmpl = new etemplate_new ('helloworld.db_controls');
+    $tmpl = new Etemplate ('helloworld.db_controls');
     $tmpl->exec('helloworld.helloworld_ui.db_controls', array());
 }
 ```
@@ -135,7 +135,7 @@ function index($content = null)
             'dep_id' => $departments
     );
 
-    $tmpl = new etemplate_new ('helloworld.index');
+    $tmpl = new Etemplate ('helloworld.index');
     $tmpl->exec ('helloworld.helloworld_ui.index', $content, $selection_options);
 }
 
@@ -184,7 +184,7 @@ function db_controls($content = null)
             )
     );
 
-    $tmpl = new etemplate_new ('helloworld.db_controls');
+    $tmpl = new Etemplate ('helloworld.db_controls');
     $tmpl->exec ('helloworld.helloworld_ui.db_controls', $content, $selection_options);
 }
 ```

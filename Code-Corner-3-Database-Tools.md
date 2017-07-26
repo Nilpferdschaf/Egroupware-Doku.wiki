@@ -328,7 +328,7 @@ function index($content = null)
             'dep_id' => $departments
     );
 
-    $tmpl = new etemplate_new ('helloworld.index');
+    $tmpl = new Etemplate ('helloworld.index');
     $tmpl->exec ('helloworld.helloworld_ui.index', $content, $selection_options);
 }
 ```
@@ -461,6 +461,7 @@ Having done this, all references to the storage object can now be removed from `
 ###### class.helloworld_ui.inc.php:
 ```php
 <?php
+use EGroupware\Api\Etemplate;
 
 class helloworld_ui
 {
@@ -502,7 +503,7 @@ class helloworld_ui
                 'dep_id' => $departments
         );
 
-        $tmpl = new etemplate_new ('helloworld.index');
+        $tmpl = new Etemplate ('helloworld.index');
         $tmpl->exec ('helloworld.helloworld_ui.index', $content, $selection_options);
     }
 }
@@ -671,7 +672,7 @@ function index($content = null)
             'change' => array('dep_id' => $departments)
     );
 
-    $tmpl = new etemplate_new ('helloworld.index');
+    $tmpl = new Etemplate ('helloworld.index');
     $tmpl->exec ('helloworld.helloworld_ui.index', $content, $selection_options);
 }
 ```
